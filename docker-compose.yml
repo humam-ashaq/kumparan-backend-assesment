@@ -3,11 +3,24 @@ services:
     image: postgres:16-alpine
     container_name: article_postgres
     restart: unless-stopped
+    shm_size: 1gb
     environment:
       POSTGRES_USER: app_user
       POSTGRES_PASSWORD: app_password
       POSTGRES_DB: article_db
       TZ: Asia/Jakarta
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=64MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - maintenance_work_mem=256MB
+      - -c
+      - random_page_cost=1.1
     ports:
       - "5432:5432"
     volumes:
